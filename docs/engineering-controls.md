@@ -20,6 +20,6 @@ The repository was empty. The local bootstrap commit supplies history, not a pro
 
 ## Next coding slice
 
-The HTML prototype is retained for review, not selected as the mobile architecture. The founder requested iPhone/Android, iPad-friendly layouts and Omani dialect support. Expo/React Native remains a proposal in the decision notebook. Resolve the platform question and child-data/location acceptance criteria before implementing the native slice.
+The founder approved Expo/React Native on 2026-12-03 (DEC-AUTO-D9EB30EB and DEC-AUTO-8F9D70DB). apps/mobile now holds the official SDK 58 TypeScript starter with an Arabic welcome screen. The HTML demo remains historical reference. Child-data/location acceptance criteria, gameplay and service integration remain separate implementation work. See ADR 0001 and the mobile development guide.
 
 References: https://nodejs.org/api/cli.html#--test-coverage-linesthreshold and https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
