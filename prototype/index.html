@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مشوار | تحدي المشي التجريبي</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4f3ea;
+      color: #182e27;
+      font: 1rem/1.7 system-ui, sans-serif;
+    }
+    main { max-width: 42rem; margin: auto; padding: 2rem 1rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: .3rem 0; }
+    h2, p { margin: 0 0 .75rem; }
+    .notice { background: #e4ede1; padding: 1rem; border-radius: .75rem; }
+    section { background: #fff; padding: 1.25rem; margin-top: 1rem; border-radius: .75rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    button {
+      font: inherit;
+      font-weight: 700;
+      background: #195641;
+      color: white;
+      border: 1px solid transparent;
+      padding: .5rem 1rem;
+      border-radius: .5rem;
+      cursor: pointer;
+    }
+    button:disabled { background: #e6ebe7; color: #43564b; cursor: default; }
+    :focus-visible { outline: 3px solid #8a4600; outline-offset: 3px; }
+    #feedback:not(:empty) { margin: .75rem 0 0; }
+  </style>
+  <script src="domain.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>مشوار</h1>
+      <p class="notice"><strong>عرض محلي (DEMO).</strong> تُحفظ الحالة في هذا المتصفح فقط. العرض بلا حسابات، ولا يتحقق من المشي أو يمنع الاحتيال في خدمة فعلية.</p>
+    </header>
+    <section aria-labelledby="challenge-title">
+      <h2 id="challenge-title">تحدي المشي في ممشى سرور</h2>
+      <p>مثال في عُمان يعرض تجربة الانضمام إلى تحدي مشي مدته 15 دقيقة وإرسال إكمال تجريبي.</p>
+      <div class="actions">
+        <button id="join" type="button" disabled>انضم إلى التحدي</button>
+        <button id="complete" type="button" disabled>أرسل إكمالاً تجريبياً (DEMO)</button>
+      </div>
+      <p id="feedback" role="status"></p>
+      <noscript>فعّل JavaScript لاستخدام العرض المحلي.</noscript>
+    </section>
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">نتيجتك التجريبية</h2>
+      <p id="result" aria-live="polite">بانتظار تحميل الحالة المحفوظة.</p>
+    </section>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { challengeId, join, complete } = MashwarDemo;
+      const storagePrefix = `mashwar:demo:v1:${challengeId}:`;
+      const statusKeys = {
+        joined: storagePrefix + 'joined',
+        completed: storagePrefix + 'completed'
+      };
+      const joinButton = document.querySelector('#join');
+      const completeButton = document.querySelector('#complete');
+      const result = document.querySelector('#result');
+      const feedback = document.querySelector('#feedback');
+      const errors = {
+        'invalid-challenge': 'هذا التحدي غير متاح في العرض.',
+        'already-joined': 'سبق أن انضممت إلى هذا التحدي.',
+        'join-required': 'انضم إلى التحدي أولاً.',
+        'already-completed': 'سبق أن سجلت إكمالاً تجريبياً لهذا التحدي.'
+      };
+
+      function readStatus() {
+        if (localStorage.getItem(statusKeys.completed) === '1') return 'completed';
+        if (localStorage.getItem(statusKeys.joined) === '1') return 'joined';
+        return null;
+      }
+
+      function render(status) {
+        joinButton.disabled = status !== null;
+        completeButton.disabled = status !== 'joined';
+        const messages = {
+          joined: 'انضممت إلى التحدي. لم تُسجّل نتيجة بعد.',
+          completed: 'تم تسجيل إكمال تجريبي واحد (DEMO).'
+        };
+        result.textContent = messages[status] ?? 'لم تنضم إلى التحدي بعد.';
+      }
+
+      function showStorageError() {
+        joinButton.disabled = true;
+        completeButton.disabled = true;
+        result.textContent = 'تعذّر قراءة الحالة المحلية أو حفظها.';
+        feedback.textContent = 'تحقق من إعدادات تخزين الموقع ثم أعد تحميل الصفحة.';
+      }
+
+      function refresh() {
+        try {
+          render(readStatus());
+          feedback.textContent = '';
+        } catch {
+          showStorageError();
+        }
+      }
+
+      function submit(action) {
+        try {
+          const status = readStatus();
+          const outcome = action(challengeId, status);
+          if (outcome.ok) localStorage.setItem(statusKeys[outcome.status], '1');
+          render(readStatus());
+          feedback.textContent = outcome.ok ? '' : errors[outcome.reason];
+        } catch {
+          showStorageError();
+        }
+      }
+
+      joinButton.addEventListener('click', () => submit(join));
+      completeButton.addEventListener('click', () => submit(complete));
+      window.addEventListener('storage', (event) => {
+        if (event.key === null || event.key === statusKeys.joined || event.key === statusKeys.completed) {
+          refresh();
+        }
+      });
+      refresh();
+    });
+  </script>
+</body>
+</html>

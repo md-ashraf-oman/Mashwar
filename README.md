@@ -1,5 +1,48 @@
-# Mashwar
+# مشوار | Mashwar
 
-Walking-challenge project. Initial execution workspace; product architecture and implementation proposals require founder review.
+## ابدأ المراجعة من هنا
 
-Automation works on local `agents/` branches. No automatic push, merge, deployment, purchasing, or publication is enabled.
+مجلد التطوير الرئيسي: `C:\Users\admin\Desktop\Mashwar`. افتحه كاملًا في VS Code.
+
+Codex يتولى البناء، وفق تعليمات `AGENTS.md` ومعايير الهندسة المرفوعة سابقًا. الكود الموجود في `prototype/` هو العرض المحلي السابق؛ تطبيق iPhone/Android لم يُبنَ بعد. النسخة التاريخية الأصلية محفوظة دون تغيير.
+
+- `prototype/index.html`: الواجهة الحالية.
+- `prototype/domain.js`: منطق التحدي.
+- `docs/engineering-controls.md`: ترتيب GitHub وما اكتمل وما بقي.
+- `docs/test-cases.md`: حالات الاختبار والأدلة.
+
+العمل الحالي على فرع `feature/mashwar-004-codex-foundation`. الفروع الرئيسية تحتاج مراجعة بشرية وحماية فعلية في GitHub قبل الدمج. المهام الآلية القادمة تستخدم مجلدات تحت `.worktrees/` داخل هذا المستودع، ويظهر المسار الدقيق لكل مهمة في تقرير تنفيذها.
+
+فحوص التطوير: `npm run check` ثم `npm run test:coverage`. لا توجد حزم npm مطلوب تثبيتها لهذه النسخة.
+
+عرض محلي بالعربية لتجربة تحدي مشي نموذجي في ممشى سرور في عُمان. يستخدم HTML وCSS وJavaScript و`localStorage` فقط. الإكمال تجريبي (DEMO) بلا حسابات أو تحقق من المشي أو حماية من الاحتيال. يعمل العرض على جهازك عبر خادم ملفات محلي.
+
+## تشغيل العرض المحلي
+
+1. افتح الطرفية في جذر المستودع. شغّل الأمر التالي باستخدام Python 3 المتاح على جهازك. يستخدم الأمر خادم الملفات المدمج في Python، ولا يتطلب تثبيت حزم.
+
+   ```sh
+   python -m http.server 8000 --bind 127.0.0.1
+   ```
+
+2. افتح [العرض المحلي](http://127.0.0.1:8000/prototype/index.html) في متصفح يدعم JavaScript و`localStorage`.
+3. اضغط «انضم إلى التحدي»، ثم «أرسل إكمالاً تجريبياً (DEMO)». تظهر نتيجة واحدة في قسم «نتيجتك التجريبية». بعد إعادة التحميل تبقى النتيجة ويظل الزران معطّلين.
+4. لإعادة التجربة من البداية، امسح بيانات الموقع المحلي من أدوات المتصفح ثم حدّث الصفحة. يُعامل كل ملف متصفح وأصل ويب مستقل كسجل محلي منفصل، لذا استخدم العنوان والمنفذ نفسيهما لاستعادة الحالة. أوقف خادم الملفات باستخدام `Ctrl+C`.
+
+## التطوير والاختبارات
+
+- [prototype/index.html](prototype/index.html) واجهة العرض وحفظ الحالة المحلية.
+- [prototype/domain.js](prototype/domain.js) قواعد الانضمام والإكمال المشتركة بين المتصفح والاختبارات.
+- [tests/prototype.test.js](tests/prototype.test.js) اختبارات القواعد باستخدام أدوات Node.js المدمجة.
+
+شغّل الاختبارات من جذر المستودع باستخدام Node.js 22.8 أو أحدث. لا توجد خطوة تثبيت أو بناء.
+
+```sh
+node --test
+```
+
+## مقترحات للمراجعة
+
+- [نطاق النسخة الأولية وخيارات المنصة](docs/mvp-proposal.md)
+- [نموذج البيانات وتدفق الإكمال](docs/data-model-proposal.md)
+- [الأسبوع الأول ومعايير قبول العرض](docs/first-sprint.md)

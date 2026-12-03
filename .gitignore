@@ -1,8 +1,10 @@
+.worktrees/
+.mashwar/
 .env
 .env.*
 !.env.example
 node_modules/
-__pycache__/
-.mashwar-private/
-*.sqlite
+coverage/
 *.log
+.DS_Store
+Thumbs.db

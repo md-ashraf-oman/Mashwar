@@ -1,0 +1,12 @@
+{
+  "name": "mashwar",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Mashwar local prototype and engineering foundation",
+  "engines": { "node": ">=22.8.0" },
+  "scripts": {
+    "check": "node scripts/check-repository.cjs",
+    "test": "node --test tests/prototype.test.js",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include=prototype/domain.js --test-coverage-lines=80 --test tests/prototype.test.js"
+  }
+}
