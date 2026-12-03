@@ -12,6 +12,7 @@
     "test:coverage": "node --experimental-test-coverage --test-coverage-include=prototype/domain.js --test-coverage-lines=80 --test tests/prototype.test.js",
     "mobile": "npm --prefix apps/mobile start",
     "mobile:lint": "npm --prefix apps/mobile run lint",
-    "mobile:typecheck": "npm --prefix apps/mobile run typecheck"
+    "mobile:typecheck": "npm --prefix apps/mobile run typecheck",
+    "verify": "node scripts/verify.cjs"
   }
 }
